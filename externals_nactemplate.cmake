@@ -5,3 +5,7 @@ include(externals/nactemplate/utils.cmake)
 include(externals/nactemplate/warning.cmake)
 include(externals/nactemplate/ipo.cmake)
 include(externals/nactemplate/test.cmake)
+
+if(NOT DEFINED NACTEMPLATE_DISABLE_GLOBAL_STATIC_CRT OR NOT NACTEMPLATE_DISABLE_GLOBAL_STATIC_CRT)
+	global_static_cpp_crt()
+endif()

@@ -49,8 +49,7 @@ windows = """
 windows_msvc = windows + ls + """
     "cacheVariables": {
         "CMAKE_C_COMPILER": "cl.exe",
-        "CMAKE_CXX_COMPILER": "cl.exe",
-        "CMAKE_BUILD_TYPE": "Debug"
+        "CMAKE_CXX_COMPILER": "cl.exe"
     },
     "environment": {
         "CC": "cl.exe",

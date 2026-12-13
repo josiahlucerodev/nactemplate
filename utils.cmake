@@ -64,3 +64,97 @@ endfunction()
 function(set_global_unity_build)
 	set(CMAKE_UNITY_BUILD ON CACHE)
 endfunction()
+
+function(global_static_cpp_crt)
+	if(MSVC)
+        if(CMAKE_BUILD_TYPE STREQUAL "Debug")
+            set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreadedDebug" CACHE STRING "" FORCE)
+        else()
+            set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded" CACHE STRING "" FORCE)
+        endif()
+	elseif(CMAKE_CXX_COMPILER_ID MATCHES ".*Clang")
+		# n/a
+	elseif(CMAKE_CXX_COMPILER_ID MATCHES ".*GNU")
+		# n/a
+	elseif (EMSCRIPTEN)
+        # n/a
+	else()
+		message("nactemplate: unable to enable static cpp crt")
+	endif()
+    message("nactemplate: unable to enable static cpp crt")
+endfunction()
+
+function(target_static_cpp_crt target_name)
+	if(MSVC)
+        if(CMAKE_BUILD_TYPE STREQUAL "Debug")
+            set_property(TARGET ${target_name} PROPERTY
+                CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreadedDebug")
+        else()
+            set_property(TARGET ${target_name} PROPERTY
+                CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded")
+        endif()
+	elseif(CMAKE_CXX_COMPILER_ID MATCHES ".*Clang")
+		# n/a
+	elseif(CMAKE_CXX_COMPILER_ID MATCHES ".*GNU")
+		# n/a
+	elseif (EMSCRIPTEN)
+        # n/a
+	else()
+		message("nactemplate: unable to enable static cpp crt")
+	endif()
+endfunction()
+
+function(target_optimize_build_size target_name) 
+    if(MSVC)
+		target_compile_options(${target_name} PRIVATE
+            /Gy # function-level linking
+            /Gw # data-level linking
+        )
+		target_link_options(${target_name} PRIVATE
+            /OPT:REF # remove unused code
+            /OPT:ICF # fold identical functions
+        )
+	elseif(CMAKE_CXX_COMPILER_ID MATCHES ".*Clang")
+		target_compile_options(${target_name} PRIVATE
+            -ffunction-sections
+            -fdata-sections
+        )
+
+        target_link_options(${target_name} PRIVATE
+            -Wl, 
+			--gc-sections   # remove unused sections
+        )
+
+        # Strip symbols in Release
+        if (CMAKE_BUILD_TYPE STREQUAL "Release")
+            target_link_options(${target_name} PRIVATE -s)
+        endif()
+	elseif(CMAKE_CXX_COMPILER_ID MATCHES ".*GNU")
+        target_compile_options(${target_name} PRIVATE
+            -ffunction-sections
+            -fdata-sections
+        )
+
+        target_link_options(${target_name} PRIVATE
+            -Wl, 
+			--gc-sections   # remove unused sections
+        )
+
+        # Strip symbols in Release
+        if (CMAKE_BUILD_TYPE STREQUAL "Release")
+            target_link_options(${target_name} PRIVATE -s)
+        endif()
+	elseif (EMSCRIPTEN)
+        target_compile_options(${target_name} PRIVATE
+            -ffunction-sections
+            -fdata-sections
+        )
+
+        target_link_options(${target_name} PRIVATE
+            -Wl, 
+			--gc-sections   # remove unused sections
+        )
+	else()
+		message("nactemplate: unable to optimize target build size")
+	endif()
+endfunction()
