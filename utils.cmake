@@ -1,6 +1,6 @@
 include(ProcessorCount)
 
-function(check_if_is_root 
+function(check_if_is_root
 		is_root)
 
 	if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
@@ -11,14 +11,14 @@ function(check_if_is_root
 
 endfunction()
 
-function(test_for_emscripten_compiler 
+function(test_for_emscripten_compiler
 	test_output)
 	if(CMAKE_CXX_COMPILER MATCHES "/em\\+\\+")
 		set(${test_output} TRUE PARENT_SCOPE)
 	else()
 		set(${test_output} FALSE PARENT_SCOPE)
 	endif()
-endfunction() 
+endfunction()
 
 
 function(exe_emscripten_setup
@@ -50,14 +50,14 @@ endfunction()
 
 function(configure_parallel_testing)
     ProcessorCount(N)
-    
+
     if(N EQUAL 0)
         message(WARNING "Could not detect number of processors, defaulting to 1")
         set(N 1)
     endif()
-    
+
     set(CTEST_PARALLEL_LEVEL ${N} CACHE INTERNAL "Number of processors to use for testing")
-    
+
     message(STATUS "Configuring tests to run on ${CTEST_PARALLEL_LEVEL} logical processors")
 endfunction()
 
@@ -104,7 +104,7 @@ function(target_static_cpp_crt target_name)
 	endif()
 endfunction()
 
-function(target_optimize_build_size target_name) 
+function(target_optimize_build_size target_name)
     if(MSVC)
 		target_compile_options(${target_name} PRIVATE
             /Gy # function-level linking
@@ -121,7 +121,7 @@ function(target_optimize_build_size target_name)
         )
 
         target_link_options(${target_name} PRIVATE
-            -Wl, 
+            -Wl,
 			--gc-sections   # remove unused sections
         )
 
@@ -136,7 +136,7 @@ function(target_optimize_build_size target_name)
         )
 
         target_link_options(${target_name} PRIVATE
-            -Wl, 
+            -Wl,
 			--gc-sections   # remove unused sections
         )
 
@@ -151,10 +151,62 @@ function(target_optimize_build_size target_name)
         )
 
         target_link_options(${target_name} PRIVATE
-            -Wl, 
+            -Wl,
 			--gc-sections   # remove unused sections
         )
 	else()
 		message("nactemplate: unable to optimize target build size")
 	endif()
+endfunction()
+
+function(add_clang_format_targets PREFIX TARGET_NAME)
+    string(TOUPPER "${PREFIX}" PREFIX_UPPER)
+
+    if(NOT ${PREFIX_UPPER}_ENABLE_FORMAT)
+        return()
+    endif()
+
+    find_program(CLANG_FORMAT_EXECUTABLE NAMES clang-format)
+
+    if(NOT CLANG_FORMAT_EXECUTABLE)
+        message(WARNING "${PREFIX}: clang-format not found")
+        return()
+    endif()
+
+    set(FORMAT_FILES ${ARGN})
+
+    if(NOT FORMAT_FILES)
+        message(WARNING "${PREFIX}: no format files")
+        return()
+    endif()
+
+    list(REMOVE_DUPLICATES FORMAT_FILES)
+
+    if(NOT TARGET ${PREFIX}-format)
+        add_custom_target(${PREFIX}-format)
+    endif()
+
+    if(NOT TARGET ${PREFIX}-format-check)
+        add_custom_target(${PREFIX}-format-check)
+    endif()
+
+    add_custom_target(${PREFIX}-${TARGET_NAME}-format
+        COMMAND "${CLANG_FORMAT_EXECUTABLE}"
+            -i --style=file ${FORMAT_FILES}
+        WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+        COMMENT "${PREFIX}: formatting ${TARGET_NAME}"
+        VERBATIM
+    )
+
+    add_custom_target(${PREFIX}-${TARGET_NAME}-format-check
+        COMMAND "${CLANG_FORMAT_EXECUTABLE}"
+            --dry-run --Werror --style=file ${FORMAT_FILES}
+        WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+        COMMENT "${PREFIX}: checking formatting for ${TARGET_NAME}"
+        VERBATIM
+    )
+
+    add_dependencies(${PREFIX}-format ${PREFIX}-${TARGET_NAME}-format)
+    add_dependencies(${PREFIX}-format-check ${PREFIX}-${TARGET_NAME}-format-check)
+    #add_dependencies(${TARGET_NAME} ${PREFIX}-${TARGET_NAME}-format)
 endfunction()

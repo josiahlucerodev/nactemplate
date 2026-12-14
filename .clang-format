@@ -1,16 +1,15 @@
-AccessModifierOffset: 4
+AccessModifierOffset: -4
 AlignAfterOpenBracket: DontAlign
-ContinuationIndentWidth: 4
-AlignArrayOfStructures: AIAS_Left
-AlignConsecutiveAssignments: 
+AlignArrayOfStructures: Left
+AlignConsecutiveAssignments:
     Enabled: false
-AlignConsecutiveBitFields: 
+AlignConsecutiveBitFields:
     Enabled: true
     AcrossEmptyLines: false
     AcrossComments: false
-AlignConsecutiveDeclarations
+AlignConsecutiveDeclarations:
     Enabled: false
-AlignConsecutiveMacros 
+AlignConsecutiveMacros:
     Enabled: false
 AlignConsecutiveShortCaseStatements:
     Enabled: true
@@ -18,124 +17,126 @@ AlignConsecutiveShortCaseStatements:
     AcrossComments: true
     AlignCaseArrows: true
     AlignCaseColons: true
-AlignConsecutiveTableGenBreakingDAGArgColons: 
+AlignConsecutiveTableGenBreakingDAGArgColons:
     Enabled: false
 AlignConsecutiveTableGenCondOperatorColons:
     Enabled: false
 AlignConsecutiveTableGenDefinitionColons:
     Enabled: false
-AlignEscapedNewlines: ENAS_Left
-    AlignOperands: OAS_AlignAfterOperator  
-TrailingCommentsAlignmentStyle: 
-    Kind: TCAS_Leave 
+AlignEscapedNewlines: Left
+AlignOperands: AlignAfterOperator
+AlignTrailingComments:
+    Kind: Never
+    OverEmptyLines: 0
 AllowAllArgumentsOnNextLine: true
 AllowAllParametersOfDeclarationOnNextLine: true
-AllowBreakBeforeNoexceptSpecifier: BBNSS_OnlyWithParen 
-AllowShortBlocksOnASingleLine: SBS_Never 
+AllowBreakBeforeNoexceptSpecifier: OnlyWithParen
+AllowShortBlocksOnASingleLine: Never
 AllowShortCaseExpressionOnASingleLine: true
 AllowShortCaseLabelsOnASingleLine: true
 AllowShortCompoundRequirementOnASingleLine: true
 AllowShortEnumsOnASingleLine: false
-AllowShortFunctionsOnASingleLine: SFS_InlineOnly 
-AllowShortIfStatementsOnASingleLine: SIS_Never 
-AllowShortLambdasOnASingleLine: SLS_Inline 
+AllowShortFunctionsOnASingleLine: InlineOnly
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLambdasOnASingleLine: Inline
 AllowShortLoopsOnASingleLine: false
 AlwaysBreakBeforeMultilineStrings: false
 AttributeMacros: []
 BinPackArguments: true
-BinPackParameters: BPPS_BinPack 
-BitFieldColonSpacing: BFCS_Both 
-BreakBeforeBraces: false
+BinPackParameters: BinPack
+BitFieldColonSpacing: Both
 BracedInitializerIndentWidth: 4
 BreakAdjacentStringLiterals: false
-BreakAfterAttributes: ABS_Never 
-BreakAfterReturnType: RTBS_ExceptShortType 
+BreakAfterAttributes: Never
+BreakAfterReturnType: ExceptShortType
 BreakArrays: false
-BreakBeforeBraces: BS_Attach 
-BreakBeforeConceptDeclarations: BBCDS_Always 
-BreakBeforeInlineASMColon: BBIAS_OnlyMultiline 
+BreakBeforeBraces: Attach
+BreakBeforeConceptDeclarations: Always
+BreakBeforeInlineASMColon: OnlyMultiline
 BreakBeforeTernaryOperators: true
-BreakBinaryOperations: BBO_RespectPrecedence 
-BreakConstructorInitializers: BCIS_BeforeColon 
+BreakBinaryOperations: RespectPrecedence
+BreakConstructorInitializers: BeforeColon
 BreakFunctionDefinitionParameters: false
-BreakInheritanceList: BILS_BeforeColon 
-BreakStringLiterals: false:
-BreakTemplateDeclarations: BTDS_MultiLine 
+BreakInheritanceList: BeforeColon
+BreakStringLiterals: false
+BreakTemplateDeclarations: MultiLine
 ColumnLimit: 150
 CompactNamespaces: false
 ConstructorInitializerIndentWidth: 4
 ContinuationIndentWidth: 4
 Cpp11BracedListStyle: true
-DerivePointerAlignment: true 
-EmptyLineAfterAccessModifier: ELBAMS_Never  
-EmptyLineBeforeAccessModifier: ELAAMS_Always
+DerivePointerAlignment: false
+EmptyLineAfterAccessModifier: Never
+EmptyLineBeforeAccessModifier: Always
 FixNamespaceComments: true
 ForEachMacros: []
 IfMacros: []
-IncludeBlocks: IBS_Preserve 
+IncludeBlocks: Preserve
 IndentAccessModifiers: false
 IndentCaseBlocks: false
 IndentCaseLabels: true
-IndentExternBlock: IEBS_Indent 
+IndentExternBlock: Indent
 IndentGotoLabels: true
-IndentPPDirectives: PPDIS_None 
+IndentPPDirectives: None
 IndentRequiresClause: true
 IndentWidth: 4
 IndentWrappedFunctionNames: true
 InsertBraces: true
 InsertNewlineAtEOF: true
-InsertTrailingCommas: TCS_None 
+InsertTrailingCommas: None
 IntegerLiteralSeparator:
     Binary: -1
     Decimal: 3
     Hex: -1
-KeepEmptyLines: 
+KeepEmptyLines:
     AtEndOfFile: false
-  AtStartOfBlock: false
-  AtStartOfFile: false
-LambdaBodyIndentation: LBI_Signature 
-Language: LK_Cpp 
-LineEnding: LE_CRLF 
+    AtStartOfBlock: false
+    AtStartOfFile: false
+LambdaBodyIndentation: Signature
+Language: Cpp
+LineEnding: LF
 Macros: []
-MainIncludeChar: MICD_Any 
+MainIncludeChar: Any
 MaxEmptyLinesToKeep: 1
-NamespaceIndentation: NI_All 
+NamespaceIndentation: All
 NamespaceMacros: []
 PPIndentWidth: 1
-PackConstructorInitializers: PCIS_BinPack 
-PointerAlignment: PAS_Left 
-QualifierAlignment: QAS_Left 
-QAS_Custom: [friend, constexpr, inline, static, const, volatile, restrict, type]
-ReferenceAlignment: RAS_Left 
-ReflowComments: true
+PackConstructorInitializers: BinPack
+PointerAlignment: Left
+QualifierAlignment: Custom
+QualifierOrder: [friend, constexpr, inline, static, const, volatile, restrict, type]
+ReferenceAlignment: Left
+ReflowComments: Never
 RemoveBracesLLVM: false
-RemoveParentheses: true
+RemoveParentheses: MultipleParentheses
 RemoveSemicolon: true
-RequiresClausePosition: RCPS_OwnLine 
-RequiresExpressionIndentation: REI_OuterScope 
-SeparateDefinitionBlocks: SDS_Never 
+RequiresClausePosition: OwnLine
+RequiresExpressionIndentation: OuterScope
+SeparateDefinitionBlocks: Never
 ShortNamespaceLines: 1
 SkipMacroDefinitionBody: true
-SortIncludes: SI_CaseSensitive
-SortUsingDeclarations: SUD_LexicographicNumeric 
+SortIncludes: CaseSensitive
+SortUsingDeclarations: LexicographicNumeric
 SpaceAfterCStyleCast: true
 SpaceAfterLogicalNot: false
 SpaceAfterTemplateKeyword: false
-SpaceAroundPointerQualifiers: SAPQ_Default 
+SpaceAroundPointerQualifiers: Default
 SpaceBeforeAssignmentOperators: true
 SpaceBeforeCaseColon: false
 SpaceBeforeCpp11BracedList: true
 SpaceBeforeCtorInitializerColon: true
-SpaceBeforeParens: SBPO_ControlStatements 
+SpaceBeforeParens: ControlStatements
 SpaceBeforeRangeBasedForLoopColon: true
 SpaceInEmptyBlock: false
 SpacesBeforeTrailingComments: 1
-SpacesInAngles: SIAS_Never
+SpacesInAngles: Never
 SpacesInContainerLiterals: false
-SpacesInLineCommentPrefix: false
-SpacesInParens: SIPO_Never 
+SpacesInLineCommentPrefix:
+    Minimum: 0
+    Maximum: 0
+SpacesInParens: Never
 SpacesInSquareBrackets: false
-Standard: LS_Latest 
+Standard: Latest
 StatementAttributeLikeMacros: []
 StatementMacros: []
 TabWidth: 4
